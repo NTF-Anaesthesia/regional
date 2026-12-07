@@ -24,10 +24,11 @@ const SUITES = [
   { id: 'levels', cmd: ['shared/regional/test/levels.mjs'], what: 'MO / Resident / Consultant: hiding, hints, SAFETY at MO, persistence, migration, relax' },
   { id: 'parity', cmd: ['shared/regional/test/parity.mjs'], what: 'every WP0 baseline line and dose string still on its page (Consultant)' },
   { id: 'appframe', cmd: ['shared/regional/test/appframe.mjs'], what: 'app frame: Settings page and links, bar auto-hide, desktop rail, docked scan, keyboard, prefetch, view transitions' },
+  { id: 'scrollback', cmd: ['shared/regional/test/scrollback.mjs'], what: 'Back (browser, Android gesture, the Hub button) lands where the hub was left; forward opens at the top' },
   { id: 'skin', cmd: ['shared/regional/test/skin.mjs'], what: 'two looks: skin resolution (home screen, /blocks/?app, settings), app look tab bar and no overflow, same content in both' },
   { id: 'offline', cmd: ['shared/regional/test/offline.e2e.mjs'], what: 'offline: /blocks/ and block pages render with no signal; other pages and apps untouched' },
 ];
-const GATES = { main: ['static', 'version', 'smoke', 'deeplinks'], pr: ['la', 'static', 'version', 'data', 'smoke', 'deeplinks', 'levels', 'parity', 'appframe', 'skin', 'offline'] };
+const GATES = { main: ['static', 'version', 'smoke', 'deeplinks'], pr: ['la', 'static', 'version', 'data', 'smoke', 'deeplinks', 'levels', 'parity', 'appframe', 'scrollback', 'skin', 'offline'] };
 
 const list = (k) => (args[k] ? String(args[k]).split(',').filter(Boolean) : null);
 let pick = list('only') || (args.gate ? GATES[args.gate] : null) || SUITES.map((s) => s.id);
