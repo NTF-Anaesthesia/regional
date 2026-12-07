@@ -40,7 +40,13 @@ repo; never copy anything from there into this repo, a PR or an issue (neutral p
 node tools/check.mjs        # repo checks + Worker tests
 node shared/regional/test/run-all.mjs --gate=main   # regional suites (static server on the repo root:
                             # python3 -m http.server 8765; global Playwright)
+node shared/regional/test/run-all.mjs               # every suite, browser ones included (about 20 min)
 ```
+
+GitHub's Checks run only `tools/check.mjs` and the stamp check. The browser suites (smoke, deeplinks, levels,
+parity, appframe, scrollback, skin, offline) run locally on the owner's machines (through his `offload` runner)
+before merging, not on GitHub. Options: `--base=http://localhost:<port>/` for a server on another port;
+`PLAYWRIGHT_PATH=<.../playwright/index.mjs>` for a Playwright that is not the global one.
 
 ## Working with the owner
 

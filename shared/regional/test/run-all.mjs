@@ -20,7 +20,7 @@ const SUITES = [
   { id: 'version', cmd: ['shared/regional/test/version.test.mjs'], what: 'regional-sw.js file lists, VERSION and MEDIA match the files (stamp)' },
   { id: 'data', cmd: ['shared/regional/test/data.mjs'], what: 'registry, ops keys, tiers + safety rule, plexus sets, scene ids, dose consistency, no cite(' },
   { id: 'smoke', cmd: ['shared/regional/test/smoke.mjs', ...(args.strict ? ['--strict'] : [])], what: '25 pages × 390/1440: errors, 4xx, overflow, scans, polish, lazy 3D/iframes, credit' },
-  { id: 'deeplinks', cmd: ['shared/regional/test/deeplinks.mjs'], what: 'old URLs and hashes land on the right visible element; shims; redirects; edit.html' },
+  { id: 'deeplinks', cmd: ['shared/regional/test/deeplinks.mjs'], what: 'old URLs and hashes land on the right visible element; shims; redirects' },
   { id: 'levels', cmd: ['shared/regional/test/levels.mjs'], what: 'MO / Resident / Consultant: hiding, hints, SAFETY at MO, persistence, migration, relax' },
   { id: 'parity', cmd: ['shared/regional/test/parity.mjs'], what: 'every WP0 baseline line and dose string still on its page (Consultant)' },
   { id: 'appframe', cmd: ['shared/regional/test/appframe.mjs'], what: 'app frame: Settings page and links, bar auto-hide, desktop rail, docked scan, keyboard, prefetch, view transitions' },

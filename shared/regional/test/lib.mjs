@@ -13,9 +13,11 @@ import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 let pw = null;
-/** The global Playwright module (loaded on first use, so static suites run without it). */
+/** The global Playwright module, or the one PLAYWRIGHT_PATH points at (its index.mjs or folder); loaded on first use, so
+ *  static suites run without it. */
 export function playwright() {
-  if (!pw) pw = require(`${execSync('npm root -g').toString().trim()}/playwright`);
+  const own = process.env.PLAYWRIGHT_PATH;
+  if (!pw) pw = require(own ? own.replace(/\/index\.m?js$/, '') : `${execSync('npm root -g').toString().trim()}/playwright`);
   return pw;
 }
 

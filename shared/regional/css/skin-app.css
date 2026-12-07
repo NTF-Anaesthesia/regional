@@ -244,7 +244,9 @@ html[data-skin="app"] .ra-tab-label{display:block;max-width:100%;overflow:hidden
 /* the current tab: a blush pill behind the icon, a wine label in semibold (shape and weight, not colour alone) */
 html[data-skin="app"] .ra-tab[aria-current="page"]{color:var(--app-wine);font-weight:600}
 /* five labels share the width, so the longest ("3D anatomy", semibold when current) must fit at 360px and at 320px: no ellipsis */
-@media (max-width:339.98px){html[data-skin="app"] .ra-tab[aria-current="page"]{font-weight:500}html[data-skin="app"] .ra-tab-label{letter-spacing:-.045em}}
+/* Below 340px a fifth of the bar is 64px or less and "3D anatomy" needs about 64.6px (Chromium 15x, Inter 12px): the
+   label may borrow 4px of the gap on each side (its neighbours are much shorter), so it shows in full, not "3D anatom…". */
+@media (max-width:339.98px){html[data-skin="app"] .ra-tab[aria-current="page"]{font-weight:500}html[data-skin="app"] .ra-tab-label{letter-spacing:-.045em;max-width:calc(100% + 8px)}}
 html[data-skin="app"] .ra-tab[aria-current="page"] .ra-tab-icon{background:var(--app-blush)}
 html[data-skin="app"] .ra-tab:active .ra-tab-icon{background:var(--app-pressed-ground)}
 html[data-skin="app"] .ra-tab:focus-visible{outline:2px solid var(--app-wine);outline-offset:-4px;border-radius:var(--app-r-md)}

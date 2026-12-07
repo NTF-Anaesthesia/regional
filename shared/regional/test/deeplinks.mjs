@@ -20,8 +20,8 @@
 //   5. the spinal anchors used by mo/ (and any other spinal/#… link in the repo);
 //   6. /ra.html, /draft-ra.html, /popliteal.html redirect where they should;
 //   7. every old shim (/truncal/shared/js/*.js, truncal.css, head-neck/shared/js/head.js, lower-limb/shared/js/leg.js)
-//      returns 200 and re-exports exactly what its target exports;
-//   8. edit.html?page=/<page>/ loads each regional page in its frame without errors.
+//      returns 200 and re-exports exactly what its target exports.
+//   (edit.html and its page-editor test stay with the editor in anantf-site, not here.)
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -334,24 +334,6 @@ async function main() {
       R.check('shim /truncal/shared/css/truncal.css imports regional.css', css.s === 200 && /@import\s+url\(["']?[./]*shared\/regional\/css\/regional\.css/.test(css.t), `HTTP ${css.s}: ${css.t.slice(0, 120)}`);
     } finally { await ctx.close(); }
   }
-
-  // 9. edit.html?page=… loads every regional page.
-  const editPages = PAGES.filter(want);
-  const er = await pool(editPages, 4, async (p) => {
-    const { ctx, page, log } = await openContext(browser, { vp: '1440' });
-    try {
-      await page.goto(`${BASE}edit.html?page=${encodeURIComponent(`/${p}`)}`, { waitUntil: 'load', timeout: 30000 });
-      const frame = page.frameLocator('#frame');
-      await page.waitForFunction(() => { try { const d = document.getElementById('frame').contentDocument; return d && d.readyState === 'complete' && d.body && d.body.innerText.length > 200; } catch { return false; } }, null, { timeout: 30000 });
-      await page.waitForTimeout(1500);
-      void frame;
-      const info = await page.evaluate(() => { const d = document.getElementById('frame').contentDocument; return { path: d.location.pathname, hint: document.getElementById('hint')?.textContent || '', ready: d.body.dataset.tbReady || '' }; });
-      const errs = [...log.pageErrors, ...log.console, ...log.bad];
-      const ok = info.path === `/${p}` && !/outside anantf|can’t be edited/.test(info.hint) && !errs.length;
-      return { ok, why: `frame at ${info.path}; hint "${info.hint.slice(0, 80)}"; ${errs.slice(0, 3).join(' | ')}` };
-    } finally { await ctx.close(); }
-  }, (p) => `edit.html?page=/${p}`);
-  editPages.forEach((p, i) => R.check(`edit.html?page=/${p}`, er[i]?.ok, er[i]?.why || er[i]?.error));
 
   await browser.close();
   console.error(`  done in ${Math.round((Date.now() - t0) / 1000)} s`);

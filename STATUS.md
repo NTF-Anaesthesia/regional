@@ -14,6 +14,9 @@
    structured dose fields, more animations).
 
 ## Recently done
+- 7 Dec 2026: the browser suites pass again: the pinned app core (rc.35) had been taken off core.anawj.com, so the
+  theme 404'd and the offline worker could not precache it (never installed); now rc.148. Also: the 320px tab label,
+  the core pattern in `static.mjs`, and the leftover `edit.html` checks in `deeplinks.mjs`. They run locally, not on GitHub.
 - 7 Dec 2026: going back keeps the scroll position on the hash-routed pages (the engine pages' hub and chapters,
   `spinal/`): `shared/regional/js/scrollback.js`, tested by `shared/regional/test/scrollback.mjs`.
 - 23 Oct 2026: repo created from the public template and filled from `anantf-site`.
