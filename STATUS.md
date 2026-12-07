@@ -14,8 +14,13 @@
    structured dose fields, more animations).
 
 ## Recently done
+- 7 Dec 2026: going back keeps the scroll position on the hash-routed pages (the engine pages' hub and chapters,
+  `spinal/`): `shared/regional/js/scrollback.js`, tested by `shared/regional/test/scrollback.mjs`.
 - 23 Oct 2026: repo created from the public template and filled from `anantf-site`.
 
 ## Decisions (dated, one line each)
 - 23 Oct 2026: own subdomain and Worker for the regional app; old `anantf.com` paths forward by stub pages.
 - 23 Oct 2026: `edit.html` and the page-editor test stay with the editor, not here.
+- 7 Dec 2026: Back and the Hub button land where the reader left a screen; forward moves open at the top. Only the
+  pages whose own router scrolls (`shell.js`, `spinal/`) set `history.scrollRestoration = 'manual'`; plain pages and
+  the in-place routers (landings, `/blocks/`, plexus, brachial, animation player) keep the browser's own restore.

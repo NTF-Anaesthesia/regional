@@ -5,6 +5,7 @@
 // levels.js (search.js), so they share one module instance.
 import { registerOffline } from '../../shared/regional/js/offline.js?v=20261016'; // the regional offline worker (regional-sw.js)
 import { initAppFeel, mountRail, settingsItem } from '../../shared/regional/js/appnav.js?v=20261026'; // desktop rail, Settings, bar auto-hide, keys, prefetch
+import { scrollBack } from '../../shared/regional/js/scrollback.js?v=20261207'; // Back (and the Hub button) keeps each screen's scroll position
 import { $, $$, el, announce } from './ui.js?v=1';
 import { registerRefs, finalise } from './refs.js?v=1';
 import { attachSearch, buildIndex } from './search.js?v=5';
@@ -292,16 +293,18 @@ function revealTabs(node) {
 
 const decode = (h) => { try { return decodeURIComponent((h || '').replace(/^#/, '')); } catch { return (h || '').replace(/^#/, ''); } };
 
+const routeKey = (h) => { const id = decode(h) || 'ch-home'; return ALIAS[id] && !document.getElementById(id) ? ALIAS[id] : id; };
+const memory = scrollBack({ keyOf: routeKey });
+
 async function goToHash(hash, { initial = false } = {}) {
-  let id = decode(hash);
-  if (!id) id = 'ch-home';
-  if (ALIAS[id] && !document.getElementById(id)) id = ALIAS[id];
+  const id = routeKey(hash);
+  const backY = memory.arrive(hash, { initial }); // a number on Back/Forward or a move up to the hub: where it was left
 
   // Whole chapter.
   if (chapterById.has(id)) {
     const ch = chapterById.get(id);
     showChapter(ch);
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (backY !== null) memory.restore(backY); else window.scrollTo({ top: 0, behavior: 'instant' });
     if (!initial) {
       const h = ch.querySelector('h1,h2');
       if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
@@ -313,7 +316,7 @@ async function goToHash(hash, { initial = false } = {}) {
   let target = document.getElementById(id);
   const chapter = target?.closest('.sp-chapter') || prefixChapter.get(id.split('-')[0]);
   const changed = showChapter(chapter);
-  if (changed) window.scrollTo({ top: 0, behavior: 'instant' });
+  if (changed && backY === null) window.scrollTo({ top: 0, behavior: 'instant' });
   relaxFor(target);
   if (!isShown(target)) {
     const prefix = id.split('-')[0];
@@ -325,6 +328,7 @@ async function goToHash(hash, { initial = false } = {}) {
     relaxFor(target);
     if (target && !isShown(target)) { revealTabs(target); openAncestors(target); }
   }
+  if (backY !== null) { memory.restore(backY); return; }
   if (!target || !isShown(target)) return;
   // Wait a frame so layout from reveal() is settled.
   requestAnimationFrame(() => {

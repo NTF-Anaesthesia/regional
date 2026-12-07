@@ -6,7 +6,8 @@ import { $, $$, el, fill, announce } from './ui.js';
 import { attachSearch, buildIndex, addSynonyms } from './search.js';
 import { renderBlock } from './block.js';
 import { registerOffline } from './offline.js?v=20261016'; // the regional offline worker (regional-sw.js)
-import { initAppFeel, mountRail, settingsItem } from './appnav.js?v=20261026'; // desktop rail, Settings, bar auto-hide, keys, prefetch
+import { initAppFeel, mountRail, settingsItem } from './appnav.js?v=20261026';
+import { scrollBack } from './scrollback.js?v=20261207'; // Back (and the Hub button) keeps each screen's scroll position // desktop rail, Settings, bar auto-hide, keys, prefetch
 import { applyLevel, mountLevelControl, mountLevelPicker, hiddenHint, relaxFor, onLevel, tierOf, tierMax, setLevel, getLevel, LEVELS, TIER_NAMES } from './levels.js?v=20261015'; // same URL as brachial-plexus, plexus, spinal and /blocks/: one level state per page
 
 /** Site root, from this module's URL (works at any page depth and on a local server). */
@@ -311,13 +312,15 @@ export async function bootPage(cfg) {
   const shown = (n) => !!n && n.getClientRects().length > 0 && !n.closest('[hidden]');
   const openAncestors = (n) => { for (let p = n.parentElement; p; p = p.parentElement) if (p.tagName === 'DETAILS' && !p.open) p.open = true; };
 
+  const memory = scrollBack({ keyOf: (h) => decode(h) || 'ch-home' });
   async function goToHash(hash, { initial = false } = {}) {
     let id = decode(hash) || 'ch-home';
+    const backY = memory.arrive(hash, { initial }); // a number on Back/Forward or a move up to the hub: where it was left
     if (byId.has(id)) {
       const ch = byId.get(id);
       if (useLevel) relaxFor(ch);
       showChapter(ch);
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (backY !== null) memory.restore(backY); else window.scrollTo({ top: 0, behavior: 'instant' });
       if (!initial) { const h = ch.querySelector('h1') || ch.querySelector('h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } announce(`${ch.dataset.title}`); }
       return;
     }
@@ -327,8 +330,9 @@ export async function bootPage(cfg) {
     // A deep link (or search result) to something the reader's level hides: show it for this view only.
     if (useLevel) relaxFor(target);
     const changed = showChapter(target.closest('.tb-chapter'));
-    if (changed) window.scrollTo({ top: 0, behavior: 'instant' });
     openAncestors(target);
+    if (backY !== null) { memory.restore(backY); return; }
+    if (changed) window.scrollTo({ top: 0, behavior: 'instant' });
     if (!shown(target) && !target.dataset.activate) return;
     const scrollEl = (target.dataset.scrollTo && document.getElementById(target.dataset.scrollTo)) || target;
     requestAnimationFrame(() => {
