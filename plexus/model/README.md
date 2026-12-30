@@ -75,7 +75,6 @@ copy of the Z-Anatomy Blender file.
    `sacral-data/gen_sacral.py`) with `python`. Each reads the raw curves and landmarks, samples or reconstructs every
    path, rounds to 4 decimals and writes `<plexus>-nerves.json`. Check the result with the plotting scripts in the
    same folders (front and side projections) before copying it here.
-3. **Known issue:** `lumbar.glb` also carries the cervical scene and `sacral.glb` carries the cervical and lumbar
-   scenes, because each export ran in the same Blender session. The default scene is the right one and the viewer
-   uses the scene named `exp_<plexus>`, but re-exporting each file with only its own scene would roughly halve the
-   download.
+3. **Strip the other scenes:** each export runs in the same Blender session, so `lumbar.glb` also comes out with the
+   cervical scene and `sacral.glb` with both others. Remove every scene except `exp_<plexus>` before copying the files
+   here (done losslessly on 30 Dec 2026: Draco data copied unchanged; sacral 945 KB to 275 KB, lumbar 670 KB to 327 KB).

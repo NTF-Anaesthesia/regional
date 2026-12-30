@@ -45,6 +45,7 @@ const LAYERS = [
 ];
 
 export const w2t = (p) => new THREE.Vector3(p[0], p[2], -p[1]);
+const MAX_NUDGE = 36; // px
 const isPt = (p) => Array.isArray(p) && p.length >= 3 && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]);
 
 function h(tag, cls, text) {
@@ -380,6 +381,7 @@ export function mountViewer(container, ctx) {
     nudged = false;
     for (const lo of labelObjs) {
       const inner = lo.element.firstElementChild;
+      if (inner) inner.style.visibility = '';
       if (inner && inner.style.transform) { inner.style.transform = ''; inner.classList.remove('is-nudged'); }
     }
   }
@@ -410,6 +412,10 @@ export function mountViewer(container, ctx) {
       }
       it.inner.style.transform = dy ? `translateY(${Math.round(dy)}px)` : '';
       it.inner.classList.toggle('is-nudged', dy > 0.5);
+      // Looking along the spine the roots stack up: a label pushed far from its root would point at the wrong nerve.
+      const lost = dy > MAX_NUDGE;
+      it.inner.style.visibility = lost ? 'hidden' : '';
+      if (lost) continue;
       if (dy) nudged = true;
       placed.push({ left: it.left, right: it.right, top: it.top + dy, bottom: it.bottom + dy });
     }

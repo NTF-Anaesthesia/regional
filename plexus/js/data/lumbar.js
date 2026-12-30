@@ -16,7 +16,7 @@ export default {
     + 'Its nerves leave psoas at its lateral border (femoral, LFCN, iliohypogastric, ilio-inguinal), its front (genitofemoral) and its medial border (obturator, lumbosacral trunk).',
   model: { glb: 'model/lumbar.glb', nerves: 'model/lumbar-nerves.json' },
   views: {
-    front: { label: 'Front', target: [-0.065, -0.01, 0.955], position: [-0.065, -0.70, 0.985] },
+    front: { label: 'Front', target: [-0.065, -0.01, 0.990], position: [-0.065, -0.58, 1.015] },
     side: { label: 'Side', target: [-0.05, 0.0, 0.95], position: [-0.68, 0.0, 0.98] },
     back: { label: 'Back', target: [-0.045, 0.02, 0.98], position: [-0.05, 0.64, 1.0] },
     triangle: { label: 'Femoral triangle', target: [-0.065, -0.04, 0.85], position: [-0.19, -0.36, 0.93] },
@@ -205,6 +205,7 @@ export default {
 
   diagram: {
     viewBox: [0, -60, 1200, 920],
+    stretchY: 1.3,
     columns: [
       { x0: 0, x1: 300, label: 'Anterior rami', sub: 'From the foramina' },
       { x0: 300, x1: 560, label: 'Within psoas', sub: 'Divisions' },
@@ -268,7 +269,7 @@ export default {
     },
     notes: [
       { x: 20, y: 826, text: L5_NOTE, anchor: 'start' },
-      { x: 20, y: 852, text: 'Posterior divisions → femoral, LFCN. Anterior divisions → obturator. Dashed: inconstant.', anchor: 'start' },
+      { x: 20, y: 856, text: 'Posterior divisions → femoral, LFCN. Anterior divisions → obturator. Dashed: inconstant.', anchor: 'start' },
     ],
   },
 
@@ -326,14 +327,14 @@ export default {
     },
     peng: {
       name: 'PENG block (pericapsular nerve group)', short: 'PENG',
-      summary: 'Local anaesthetic is laid on the bone between the AIIS and the iliopubic eminence, deep to the psoas tendon, to reach the articular branches of the femoral, obturator and accessory obturator nerves. Aims for hip analgesia that spares the quadriceps, though large volumes can reach the femoral nerve.',
+      summary: 'Local anaesthetic is laid on the bone between the AIIS and the iliopubic eminence, deep to the psoas tendon, to reach the articular branches of the femoral, obturator and accessory obturator nerves. Aims for hip analgesia that spares the quadriceps, but spread to the femoral nerve can weaken it, more so with larger volumes: test the quadriceps before the first walk.',
       landmarks: 'Transverse probe over the AIIS, then rotated about 45° to line up with the pubic ramus: AIIS, iliopubic eminence, psoas tendon, femoral artery medially.',
       target: ['n-hip-articular'],
       covers: [],
-      variable: ['n-femoral', 'n-lfcn', 'n-obturator', 'n-acc-obturator'],
-      spares: ['n-fem-muscular', 'n-saphenous', 'n-obt-ant', 'n-obt-post'],
+      variable: ['n-femoral', 'n-fem-muscular', 'n-saphenous', 'n-lfcn', 'n-obturator', 'n-acc-obturator'],
+      spares: ['n-obt-ant', 'n-obt-post'],
       band: { x0: 700, x1: 935, y0: 560, y1: 630 },
-      view: { target: [-0.0640, -0.0284, 0.8740], position: [-0.1693, -0.2991, 0.9492] },
+      view: { target: [-0.0640, -0.0284, 0.8740], position: [-0.2040, -0.0784, 0.8740] },
       marker: [-0.0640, -0.0284, 0.8740],
     },
     lfcn: {

@@ -58,7 +58,13 @@ export function mountDiagram(container, ctx) {
   const dg = data.diagram || {};
   const elements = data.elements || {};
   const geom = dg.geom || {};
-  const vbRaw = Array.isArray(dg.viewBox) && dg.viewBox.length === 4 && dg.viewBox.every(Number.isFinite) ? dg.viewBox : [0, -60, 1200, 820];
+  // diagram.stretchY spreads the drawing vertically (nerves, labels, bands) while the text keeps its size, so labels get
+  // more room. The column headings above y = 0 stay where they are.
+  const sy = Number.isFinite(dg.stretchY) && dg.stretchY > 0 ? dg.stretchY : 1;
+  const Y = (y) => (Number.isFinite(y) ? +(y * sy).toFixed(2) : y);
+  const stretchPath = (d) => (sy === 1 ? d : d.replace(/(-?[\d.]+)[ ,]+(-?[\d.]+)/g, (_, x, y) => `${x} ${Y(+y)}`)); // absolute M/L/C/Q only
+  const vb0 = Array.isArray(dg.viewBox) && dg.viewBox.length === 4 && dg.viewBox.every(Number.isFinite) ? dg.viewBox : [0, -60, 1200, 820];
+  const vbRaw = [vb0[0], vb0[1], vb0[2], Y(vb0[3] + vb0[1]) - vb0[1]];
   const [vx, vy, vw, vh] = vbRaw;
   const k = vw / BASE_PX; // viewBox units per CSS pixel at the minimum width
   const fs = (px) => +(px * k).toFixed(2);
@@ -131,16 +137,16 @@ export function mountDiagram(container, ctx) {
 
   (Array.isArray(dg.regions) ? dg.regions : []).forEach((r) => {
     if (!r || ![r.x, r.y, r.w, r.h].every(Number.isFinite)) return;
-    svg('rect', { x: r.x, y: r.y, width: r.w, height: r.h, class: 'region' }, gRegions);
+    svg('rect', { x: r.x, y: Y(r.y), width: r.w, height: Y(r.h), class: 'region' }, gRegions);
     if (r.label) {
-      const t = svg('text', { x: r.x + fs(8), y: r.y + fs(18), class: 'region-label', 'font-size': fs(FONT.region) }, gRegions);
+      const t = svg('text', { x: r.x + fs(8), y: r.labelAt === 'bottom' ? Y(r.y + r.h) - fs(7) : Y(r.y) + fs(18), class: 'region-label', 'font-size': fs(FONT.region) }, gRegions);
       t.textContent = r.label;
     }
   });
 
   (Array.isArray(dg.notes) ? dg.notes : []).forEach((n) => {
     if (!n || !Number.isFinite(n.x) || !Number.isFinite(n.y) || !n.text) return;
-    const t = svg('text', { x: n.x, y: n.y, 'text-anchor': n.anchor || 'start', class: 'note', 'font-size': fs(FONT.note) }, gNotes);
+    const t = svg('text', { x: n.x, y: Y(n.y), 'text-anchor': n.anchor || 'start', class: 'note', 'font-size': fs(FONT.note) }, gNotes);
     t.textContent = n.text;
   });
 
@@ -153,7 +159,7 @@ export function mountDiagram(container, ctx) {
     const g0 = geom[id];
     const e = elements[id];
     if (!g0 || !e) continue;
-    const ds = (Array.isArray(g0.d) ? g0.d : [g0.d]).filter((d) => typeof d === 'string' && d.trim());
+    const ds = (Array.isArray(g0.d) ? g0.d : [g0.d]).filter((d) => typeof d === 'string' && d.trim()).map(stretchPath);
     if (!ds.length && !g0.label) continue;
     const wKey = WIDTH[g0.w] ? g0.w : 'm';
     const w = WIDTH[wKey];
@@ -179,7 +185,7 @@ export function mountDiagram(container, ctx) {
     for (const d of ds) {
       svg('path', { d, class: 'hit', 'stroke-width': Math.max(w + 16, fs(22)) }, g);
     }
-    const L = g0.label;
+    const L = g0.label && { ...g0.label, y: Y(g0.label.y) };
     // Labels sit in a layer above every nerve so a later nerve's hit area never covers them.
     const gl = svg('g', { class: `el el-label w-${wKey}${related ? ' is-related' : ''}`, 'data-id': id, 'aria-hidden': 'true' }, gLabels);
     if (L && Number.isFinite(L.x) && Number.isFinite(L.y)) {
@@ -190,12 +196,16 @@ export function mountDiagram(container, ctx) {
         const level = (e.roots && e.roots[0]) || label;
         const colour = ctx.levelColour(level);
         const badge = svg('rect', { class: 'badge', fill: colour, rx: 0 }, gl);
-        const t = svg('text', { x: L.x, y: L.y, 'text-anchor': anchor, class: 'lbl t-root', 'font-size': fs(FONT.root), fill: inkOn(colour) }, gl);
+        const t = svg('text', { x: L.x, y: L.y, 'text-anchor': anchor, class: 'lbl t-root', 'font-size': fs(FONT.root) }, gl);
+        t.style.fill = inkOn(colour); // inline: the stylesheet's label colour would win over a fill attribute
         t.textContent = label;
         badgeJobs.push({ badge, t, x: L.x, y: L.y, anchor, size: fs(FONT.root), label });
       } else {
         const t = svg('text', { x: L.x, y: L.y, 'text-anchor': anchor, class: `lbl t-${kind}`, 'font-size': fs(FONT[kind]) }, gl);
-        t.textContent = label;
+        // "\n" in a label starts a new line.
+        const lines = String(label).split('\n');
+        if (lines.length === 1) t.textContent = label;
+        else lines.forEach((ln, i) => { const sp = svg('tspan', { x: L.x, dy: i ? fs(FONT[kind] + 2) : 0 }, t); sp.textContent = ln; });
         if (kind === 'term' && e.roots?.length) {
           const sub = svg('tspan', { x: L.x, dy: fs(FONT.sub + 3), class: 't-sub', 'font-size': fs(FONT.sub) }, t);
           sub.textContent = ctx.rootsLabel(id);
@@ -277,8 +287,8 @@ export function mountDiagram(container, ctx) {
     const b = bid && data.blocks?.[bid];
     const band = b?.band;
     if (!band || !Number.isFinite(band.x0) || !Number.isFinite(band.x1)) return;
-    const y0 = Number.isFinite(band.y0) ? band.y0 : vy + fs(44);
-    const y1 = Number.isFinite(band.y1) ? band.y1 : vy + vh;
+    const y0 = Number.isFinite(band.y0) ? Y(band.y0) : vy + fs(44);
+    const y1 = Number.isFinite(band.y1) ? Y(band.y1) : vy + vh;
     const top = Math.min(y0, y1); const bot = Math.max(y0, y1);
     const left = Math.min(band.x0, band.x1); const right = Math.max(band.x0, band.x1);
     svg('rect', { x: left, y: top, width: right - left, height: bot - top, class: 'band-area', 'stroke-width': Math.max(1.5, k) }, gBand);

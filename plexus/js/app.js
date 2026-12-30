@@ -6,7 +6,7 @@
 // ?embed=1 (used by explorer.js on pages without a three.js import map) shows the explorer alone, for an iframe.
 
 import { registerOffline } from '../../shared/regional/js/offline.js?v=20261016'; // the regional offline worker (regional-sw.js)
-import { mountExplorer, PLEXUSES, DEFAULT_PLEXUS, validPlexusId } from './explorer.js?v=20261015d';
+import { mountExplorer, PLEXUSES, DEFAULT_PLEXUS, validPlexusId } from './explorer.js?v=20261230';
 import { applyLevel, mountLevelControl, mountLevelPicker } from '../../shared/regional/js/levels.js?v=20261015';
 import { initAppFeel, settingsItem, settingsButton } from '../../shared/regional/js/appnav.js?v=20261026'; // Settings, bar auto-hide, keys, prefetch
 

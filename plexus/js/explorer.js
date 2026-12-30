@@ -25,7 +25,7 @@ import { createBus } from './bus.js?v=20261015';
 import { STATUS_ORDER } from '../../shared/regional/js/status.js?v=20261015';
 import { countHidden, onLevel, setLevel, getLevel, relaxFor, tierMax, LEVELS } from '../../shared/regional/js/levels.js?v=20261015';
 
-const V = '20261015d';
+const V = '20261230';
 export const PLEXUSES = [
   { id: 'cervical', tab: 'Cervical', name: 'Cervical plexus' },
   { id: 'brachial', tab: 'Brachial', name: 'Brachial plexus' },
@@ -427,7 +427,7 @@ export function mountExplorer(host, opts = {}) {
     const row = (label, val) => (val ? `<div><dt>${esc(label)}</dt><dd>${val}</dd></div>` : '');
     return `
       <article class="px-card px-el-card">
-        <p class="px-kicker">${esc(KIND_LABEL[e.kind] || e.kind || 'Nerve')}</p>
+        <p class="px-kicker">${esc(data.kindLabels?.[e.kind] || KIND_LABEL[e.kind] || e.kind || 'Nerve')}</p>
         <h3>${esc(e.name || id)}</h3>
         ${e.roots.length ? `<p class="px-roots"><span class="px-roots-label">Roots</span>${levelBadges(e.roots)}</p>` : ''}
         <dl class="px-kv">
@@ -459,7 +459,7 @@ export function mountExplorer(host, opts = {}) {
         <p class="px-kicker">${esc(data.name)}</p>
         <h3>Choose a nerve or a block</h3>
         <p class="px-muted">Tap a nerve in the 3D model, the diagram or the list below. Choose a block above to see what it covers.</p>
-        ${kinds.map((k) => `<div class="px-list"><h4>${esc(GROUP_TITLE[k] || 'Other')}</h4><div class="px-chips">${groups[k].map((id) => elChip(id)).join('')}</div></div>`).join('')}
+        ${kinds.map((k) => `<div class="px-list"><h4>${esc(data.groupTitles?.[k] || GROUP_TITLE[k] || 'Other')}</h4><div class="px-chips">${groups[k].map((id) => elChip(id)).join('')}</div></div>`).join('')}
       </article>`;
   }
 
