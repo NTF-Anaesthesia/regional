@@ -17,6 +17,8 @@
 - 30 Dec 2026: Anatomy in 3D vetted and polished: diagram labels no longer collide (`diagram.stretchY`, two-line labels),
   clearer PENG, above and lumbar front views, model files 1.96 MB to 0.94 MB, the 3D shows before the level question.
   Content: PENG can weaken the quadriceps (was listed as spared), phrenic palsy depends on volume, "nerve point" wording.
+- 30 Dec 2026: `/blocks/#search` keeps focus in the search box on a slow load (the browser cleared it after the page set it;
+  this was the off-and-on failure in `skin.mjs`).
 - 7 Dec 2026: the browser suites pass again: the pinned app core (rc.35) had been taken off core.anawj.com, so the
   theme 404'd and the offline worker could not precache it (never installed); now rc.148. Also: the 320px tab label,
   the core pattern in `static.mjs`, and the leftover `edit.html` checks in `deeplinks.mjs`. They run locally, not on GitHub.

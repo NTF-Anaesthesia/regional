@@ -318,7 +318,12 @@ function route({ initial = false } = {}) {
     const t = document.getElementById(id);
     if (t) requestAnimationFrame(() => {
       t.scrollIntoView({ block: 'start', behavior: 'auto' });
-      if (id === 'search') $('#bd-q')?.focus({ preventScroll: true }); // the app's Search tab on a page with no search of its own
+      if (id !== 'search') return;
+      // The app's Search tab on a page with no search of its own. On a slow load the browser goes to the #search target
+      // after this and clears the focus, so focus again once loaded, unless the reader has moved on to something else.
+      const focus = () => { if (document.activeElement === document.body) $('#bd-q')?.focus({ preventScroll: true }); };
+      focus();
+      if (document.readyState !== 'complete') addEventListener('load', () => requestAnimationFrame(() => requestAnimationFrame(focus)), { once: true });
     });
   }
 }
