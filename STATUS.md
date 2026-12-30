@@ -14,6 +14,7 @@
    structured dose fields, more animations).
 
 ## Recently done
+- 30 Dec 2026: superior trunk lines (brachial, shoulder) describe the needle path over the middle scalene; owner approved.
 - 30 Dec 2026: Anatomy in 3D vetted and polished: diagram labels no longer collide (`diagram.stretchY`, two-line labels),
   clearer PENG, above and lumbar front views, model files 1.96 MB to 0.94 MB, the 3D shows before the level question.
   Content: PENG can weaken the quadriceps (was listed as spared), phrenic palsy depends on volume, "nerve point" wording.
