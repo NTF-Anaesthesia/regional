@@ -116,6 +116,18 @@
       {
         "line": "Local anaesthetic",
         "why": "Plan §8 brachial: 3D legend collapsed by default on phones (legend item)."
+      },
+      {
+        "line": "Start at the interscalene level, find the C5 and C6 roots, and scan caudally until they join into one trunk, often superficial to the anterior scalene. Inject before the suprascapular nerve branches off its lateral side.",
+        "why": "Owner approved the rewording (30 Dec 2026): the superior trunk lines describe the needle path, superficial to the middle scalene to the trunk's lateral edge, as the block's approach already did."
+      },
+      {
+        "line": "Start with interscalene, scan caudad until C5 and C6 roots join as the superior trunk; it is often superficial to the anterior scalene (deck).",
+        "why": "Owner approved the rewording (30 Dec 2026): the superior trunk lines describe the needle path, superficial to the middle scalene to the trunk's lateral edge, as the block's approach already did."
+      },
+      {
+        "line": "Superior trunk block: start interscalene and scan caudally until C5 and C6 join; the trunk is often superficial to the anterior scalene. Good for shoulder surgery with a lower risk of phrenic palsy.",
+        "why": "Owner approved the rewording (30 Dec 2026): the superior trunk lines describe the needle path, superficial to the middle scalene to the trunk's lateral edge, as the block's approach already did."
       }
     ],
     "missingPatterns": [

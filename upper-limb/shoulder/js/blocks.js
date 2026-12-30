@@ -143,7 +143,7 @@ export const BLOCKS = [
       'Dorsal scapular nerve injury (it runs through the middle scalene, where the needle passes)',
     ],
     pearls: [
-      'Start with interscalene, scan caudad until C5 and C6 roots join as the superior trunk; it is often superficial to the anterior scalene.',
+      'Start with interscalene, scan caudad until C5 and C6 roots join as the superior trunk; pass the needle superficial to the middle scalene to its lateral edge.',
       'Inject proximal to where the suprascapular nerve leaves the trunk: the suprascapular nerve supplies most of the shoulder joint, so missing it defeats the point of the block.',
       { safety: true, html: 'Still not for patients who cannot tolerate any loss of diaphragm function: phrenic sparing is reduced risk, not zero.' },
       'Good for shoulder surgery while reducing the risk of phrenic palsy. In a randomised trial, hemidiaphragmatic paralysis was about 5% after superior trunk block versus about 71% after interscalene, with non-inferior pain scores.',
@@ -152,7 +152,7 @@ export const BLOCKS = [
     ],
     exam: [
       qa('Why choose a superior trunk block over an interscalene block for shoulder surgery?', 'It gives similar shoulder analgesia (C5–C6 including the suprascapular nerve) but is further from the phrenic nerve on the anterior scalene, so hemidiaphragmatic paresis is much less common (though not abolished).'),
-      qa('How do you find the superior trunk on ultrasound?', 'Start at the interscalene level, find the C5 and C6 roots, and scan caudally until they join into one trunk, often superficial to the anterior scalene. Inject before the suprascapular nerve branches off its lateral side.'),
+      qa('How do you find the superior trunk on ultrasound?', 'Start at the interscalene level, find the C5 and C6 roots, and scan caudally until they join into one trunk. Pass the needle superficial to the middle scalene to the trunk’s lateral edge. Inject before the suprascapular nerve branches off its lateral side.'),
       qa('Which nerve must be included, and why?', 'The suprascapular nerve. It leaves the superior trunk and supplies most of the shoulder joint (posterior and superior capsule); if you inject distal to its take-off it may be missed.'),
       qa('What is still not covered for shoulder surgery?', 'The supraclavicular nerves (cervical plexus) to the cape of the shoulder; add a superficial cervical plexus block if needed. C8–T1 (ulnar) is also spared, which does not matter for the shoulder.'),
     ],

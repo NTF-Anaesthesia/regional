@@ -143,7 +143,7 @@ const E = [
     id: 'trunk-sup', name: 'Superior (upper) trunk', short: 'Sup trunk', level: 'trunk', spinal: ['C5', 'C6'], parents: ['root-c5', 'root-c6'],
     motor: 'Shoulder abductors and external rotators, elbow flexors (via its divisions); gives the suprascapular nerve and nerve to subclavius.',
     sensory: 'Lateral arm and lateral forearm, thumb (C5–C6 territory).',
-    notes: 'Erb’s point. Injury (Erb’s palsy) gives the "waiter’s tip" posture. A superior trunk block targets it between the interscalene and supraclavicular levels, often superficial to the anterior scalene, for shoulder analgesia with less phrenic palsy.',
+    notes: 'Erb’s point. Injury (Erb’s palsy) gives the "waiter’s tip" posture. A superior trunk block targets it between the interscalene and supraclavicular levels, with the needle passing superficial to the middle scalene to the trunk’s lateral edge, for shoulder analgesia with less phrenic palsy.',
   },
   {
     id: 'trunk-mid', name: 'Middle trunk', short: 'Mid trunk', level: 'trunk', spinal: ['C7'], parents: ['root-c7'],
@@ -456,7 +456,7 @@ export const BLOCKS = {
       'Use colour Doppler for the vertebral artery and other neck vessels; the neck is vascular.',
       'Beware other branches in the needle path: dorsal scapular and long thoracic nerves in the middle scalene.',
       'Level check: C6 has the prominent anterior (Chassaignac) tubercle; C7 has a deficient anterior tubercle because the vertebral artery enters the transverse foramen at C6.',
-      'Superior trunk block: start interscalene and scan caudally until C5 and C6 join; the trunk is often superficial to the anterior scalene. Good for shoulder surgery with a lower risk of phrenic palsy.',
+      'Superior trunk block: start interscalene and scan caudally until C5 and C6 join, then pass the needle superficial to the middle scalene to the trunk’s lateral edge. Good for shoulder surgery with a lower risk of phrenic palsy.',
       { safety: true, html: 'Aim the needle between the roots, never straight at one. If the tip touches a root, injection pressure rises: withdraw slightly before injecting.' },
       'C6 (and C7) often look split into two circles. Do not inject between the two halves of one root, which risks an intraneural injection: inject between C5 and C6, superficial to C5 or deep to C6.',
       'Variant: the C5 root can run through the anterior scalene for part of its course. Follow it distally until it enters the interscalene groove.',
@@ -806,7 +806,7 @@ export const BLOCKS = {
       'Dorsal scapular nerve injury (it runs through the middle scalene, where the needle passes)',
     ],
     pearls: [
-      'Start with interscalene, scan caudad until C5 and C6 roots join as the superior trunk; it is often superficial to the anterior scalene (deck).',
+      'Start with interscalene, scan caudad until C5 and C6 roots join as the superior trunk; pass the needle superficial to the middle scalene to its lateral edge.',
       'Inject proximal to where the suprascapular nerve leaves the trunk: the suprascapular nerve supplies most of the shoulder joint, so missing it defeats the point of the block.',
       'Good for shoulder surgery while reducing the risk of phrenic palsy (deck). In a randomised trial, hemidiaphragmatic paralysis was about 5% after superior trunk block versus about 71% after interscalene, with non-inferior pain scores (Kim et al. 2019).',
       'Volume: 15 ml of 0.5% ropivacaine with adrenaline (Kang et al. 2019) or 15–20 ml of 0.5% bupivacaine (Kim et al. 2019); 10–15 ml is the commonly reported range.',
@@ -816,7 +816,7 @@ export const BLOCKS = {
     ],
     examQs: [
       { q: 'Why choose a superior trunk block over an interscalene block for shoulder surgery?', a: 'It gives similar shoulder analgesia (C5–C6 including the suprascapular nerve) but is further from the phrenic nerve on the anterior scalene, so hemidiaphragmatic paresis is much less common (though not abolished).' },
-      { q: 'How do you find the superior trunk on ultrasound?', a: 'Start at the interscalene level, find the C5 and C6 roots, and scan caudally until they join into one trunk, often superficial to the anterior scalene. Inject before the suprascapular nerve branches off its lateral side.' },
+      { q: 'How do you find the superior trunk on ultrasound?', a: 'Start at the interscalene level, find the C5 and C6 roots, and scan caudally until they join into one trunk. Pass the needle superficial to the middle scalene to the trunk’s lateral edge. Inject before the suprascapular nerve branches off its lateral side.' },
       { q: 'Which nerve must be included, and why?', a: 'The suprascapular nerve. It leaves the superior trunk and supplies most of the shoulder joint (posterior and superior capsule); if you inject distal to its take-off it may be missed.' },
       { q: 'What is still not covered for shoulder surgery?', a: 'The supraclavicular nerves (cervical plexus) to the cape of the shoulder; add a superficial cervical plexus block if needed. C8–T1 (ulnar) is also spared, which does not matter for the shoulder.' },
     ],
