@@ -327,7 +327,7 @@ export default {
     },
     peng: {
       name: 'PENG block (pericapsular nerve group)', short: 'PENG',
-      summary: 'Local anaesthetic is laid on the bone between the AIIS and the iliopubic eminence, deep to the psoas tendon, to reach the articular branches of the femoral, obturator and accessory obturator nerves. Aims for hip analgesia that spares the quadriceps, but spread to the femoral nerve can weaken it, more so with larger volumes: test the quadriceps before the first walk.',
+      summary: 'Local anaesthetic is laid on the bone between the AIIS and the iliopubic eminence, deep to the psoas tendon, to reach the articular branches of the femoral, obturator and accessory obturator nerves. Aims for hip analgesia that spares the quadriceps, though large volumes can reach the femoral nerve.',
       landmarks: 'Transverse probe over the AIIS, then rotated about 45° to line up with the pubic ramus: AIIS, iliopubic eminence, psoas tendon, femoral artery medially.',
       target: ['n-hip-articular'],
       covers: [],
