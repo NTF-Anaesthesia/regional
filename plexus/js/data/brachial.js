@@ -214,7 +214,7 @@ export default {
   views: {
     oblique: { label: 'Oblique', target: [0.0, 0.012, -0.01], position: [0.13, 0.13, 0.27] },
     front: { label: 'Front', target: [0.0, 0.012, -0.01], position: [0.0, 0.03, 0.34] },
-    above: { label: 'Above', target: [0.0, 0.012, -0.01], position: [0.0, 0.33, 0.07] },
+    above: { label: 'Above', target: [-0.03, 0.012, -0.01], position: [-0.03, 0.34, 0.07] },
     back: { label: 'Back', target: [0.0, 0.012, -0.01], position: [0.0, 0.05, -0.34] },
   },
   defaultView: 'oblique',

@@ -95,7 +95,8 @@ body.px.ra-app .ntf-header { position: relative; z-index: 60; } /* scrolls away;
 .px .mount-diagram { max-height: none; }
 @media (min-width: 900px) {
   .px .mount-3d { height: 560px; }
-  .px .mount-diagram { height: 560px; overflow: auto; }
+  .px .mount-diagram { height: 560px; overflow: auto; display: flex; flex-direction: column; }
+  .px .mount-diagram > .px-dg { margin-block: auto; width: 100%; }
 }
 .px .px-msg { margin: 0; padding: 16px; color: var(--muted); font-size: 15px; }
 
@@ -278,8 +279,8 @@ body.px-embed .px .mount-3d { height: 380px; min-height: 0; max-height: none; }
 .px .px-note { border-radius: 0 var(--app-r-sm) var(--app-r-sm) 0; }
 
 .px .px-v3-bar { gap: var(--app-s2) var(--app-s3); padding: var(--app-s2); }
-.px .px-v3-group { gap: var(--app-s2); align-items: center; }
-.px .px-v3-btn.app-btn { min-height: 44px; padding-inline: var(--app-s3); border: 0; border-radius: var(--app-r-md); font-size: var(--app-t-subhead); }
+.px .px-v3-group { gap: 6px; align-items: center; flex-wrap: wrap; } /* wraps, so Reset is never cut off */
+.px .px-v3-btn.app-btn { min-height: 44px; padding-inline: 10px; border: 0; border-radius: var(--app-r-md); font-size: var(--app-t-subhead); }
 .px .px-v3-btn.app-btn--outline { background: var(--app-surface); box-shadow: inset 0 0 0 1px var(--app-control); }
 .px .px-v3-btn.app-btn--outline:hover { background: var(--hover); }
 .px .px-v3-btn.app-btn--plain { background: transparent; color: var(--app-wine); }

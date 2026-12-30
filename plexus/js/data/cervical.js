@@ -14,7 +14,7 @@ export default {
   levels: ['C1', 'C2', 'C3', 'C4', 'C5'],
   levelColours: { C1: '#64748b', C2: '#2563eb', C3: '#059669', C4: '#b45309', C5: '#9333ea' },
   intro: 'Anterior rami of C1–C4 form loops in front of the transverse processes, deep to sternocleidomastoid. ' +
-    'Four cutaneous nerves emerge together at the middle of its posterior border (Erb’s point); the deep branches ' +
+    'Four cutaneous nerves emerge together at the middle of its posterior border (the nerve point, often called Erb’s point); the deep branches ' +
     'supply neck muscles and form the phrenic nerve (C3–C5).',
   model: { glb: 'model/cervical.glb', nerves: 'model/cervical-nerves.json' },
   views: {
@@ -24,6 +24,9 @@ export default {
     back: { label: 'Back', target: [-0.036, 0.010, 1.488], position: [-0.036, 0.380, 1.505] },
   },
   defaultView: 'oblique',
+  // The loops use the 'trunk' kind (same drawing and lineage); these are the words the reader sees.
+  groupTitles: { trunk: 'Loops and C4–C5 link' },
+  kindLabels: { trunk: 'Loop or communicating branch' },
 
   elements: {
     // ------------------------------------------------------------ anterior rami
@@ -55,7 +58,7 @@ export default {
       name: 'C5 anterior ramus', short: 'C5', kind: 'root', roots: ['C5'], parents: [],
       motor: 'Phrenic contribution; mainly brachial plexus (superior trunk)',
       sensory: 'C5 dermatome via the brachial plexus',
-      notes: 'Shown because it contributes to the phrenic nerve. It runs between scalenus anterior and medius (interscalene groove) to join C6 as the superior trunk.',
+      notes: 'Shown because it contributes to the phrenic nerve. It runs between scalenus anterior and medius (interscalene groove) to join C6 as the superior trunk. That junction is the original Erb’s point; the cervical plexus nerve point behind sternocleidomastoid often borrows the name.',
     },
 
     // ------------------------------------------------------------ loops
@@ -84,7 +87,7 @@ export default {
     'n-lesser-occipital': {
       name: 'Lesser occipital nerve', short: 'Lesser occipital', kind: 'terminal', roots: ['C2'], parents: ['root-c2'],
       motor: '', sensory: 'Scalp behind the ear and upper back of the auricle',
-      notes: 'Hooks round the accessory nerve, emerges highest at Erb’s point and ascends along the posterior border of sternocleidomastoid.',
+      notes: 'Hooks round the accessory nerve, emerges highest of the four at the nerve point and ascends along the posterior border of sternocleidomastoid.',
     },
     'n-great-auricular': {
       name: 'Great auricular nerve', short: 'Great auricular', kind: 'terminal', roots: ['C2', 'C3'], parents: ['loop-c2-c3'],
@@ -106,7 +109,7 @@ export default {
     'n-phrenic': {
       name: 'Phrenic nerve', short: 'Phrenic', kind: 'terminal', roots: ['C3', 'C4', 'C5'], parents: ['root-c4', 'root-c3', 'root-c5'],
       motor: 'Diaphragm (sole motor supply)', sensory: 'Central diaphragm, pericardium, mediastinal pleura (referred shoulder-tip pain)',
-      notes: 'Forms at the lateral border of scalenus anterior and runs down its front from lateral to medial, deep to the prevertebral fascia, entering the thorax between the subclavian artery and vein. Blocked by nearly every interscalene block, and often by deep cervical and supraclavicular blocks.',
+      notes: 'Forms at the lateral border of scalenus anterior and runs down its front from lateral to medial, deep to the prevertebral fascia, entering the thorax between the subclavian artery and vein. Blocked by nearly every interscalene block at conventional volumes (about 20 ml), less often at low volume (45% with 5 ml in one trial), and often by deep cervical and supraclavicular blocks.',
     },
     'n-ansa-sup': {
       name: 'Superior root of the ansa cervicalis', short: 'Superior root', kind: 'branch', roots: ['C1'], parents: ['root-c1'],
@@ -144,7 +147,7 @@ export default {
     'rel-accessory': {
       name: 'Accessory nerve (XI)', short: 'Accessory (XI)', kind: 'related', roots: [], parents: [],
       motor: 'Sternocleidomastoid and trapezius', sensory: '',
-      notes: 'Pierces sternocleidomastoid and crosses the posterior triangle on levator scapulae, emerging about 1 cm above Erb’s point. Superficial blocks here can cause transient shoulder weakness.',
+      notes: 'Pierces sternocleidomastoid and crosses the posterior triangle on levator scapulae, emerging about 1 cm above the nerve point. Superficial blocks here can cause transient shoulder weakness.',
     },
     'rel-hypoglossal': {
       name: 'Hypoglossal nerve (XII)', short: 'Hypoglossal (XII)', kind: 'related', roots: [], parents: [],
@@ -159,7 +162,7 @@ export default {
     'rel-brachial': {
       name: 'Brachial plexus (C6–T1 roots and trunks)', short: 'Brachial plexus', kind: 'related', roots: [], parents: [],
       motor: 'Upper limb', sensory: 'Upper limb',
-      notes: 'C5 and C6 join as the superior trunk between scalenus anterior and medius. The phrenic nerve lies just in front of scalenus anterior, which is why interscalene blocks almost always paralyse the hemidiaphragm.',
+      notes: 'C5 and C6 join as the superior trunk between scalenus anterior and medius. The phrenic nerve lies just in front of scalenus anterior, which is why interscalene blocks at conventional volumes almost always paralyse the hemidiaphragm; smaller volumes reduce this but do not abolish it.',
     },
     'rel-sympathetic': {
       name: 'Cervical sympathetic trunk', short: 'Sympathetic trunk', kind: 'related', roots: [], parents: [],
@@ -179,6 +182,7 @@ export default {
   // ---------------------------------------------------------------- diagram (original schematic)
   diagram: {
     viewBox: [0, -60, 1300, 920],
+    stretchY: 1.4,
     columns: [
       { x0: 0, x1: 250, label: 'Anterior rami', sub: 'Leave foramina' },
       { x0: 250, x1: 470, label: 'Loops', sub: 'Deep to SCM' },
@@ -186,7 +190,7 @@ export default {
       { x0: 760, x1: 1200, label: 'Destinations', sub: 'Skin and muscles' },
     ],
     regions: [
-      { x: 480, y: 75, w: 710, h: 285, label: 'Superficial branches' },
+      { x: 480, y: 75, w: 710, h: 285, label: 'Superficial branches', labelAt: 'bottom' },
       { x: 480, y: 380, w: 710, h: 430, label: 'Deep branches' },
     ],
     geom: {
@@ -196,12 +200,12 @@ export default {
       'root-c4': { d: ['M70 410 L250 410'], w: 'xl', label: { x: 18, y: 416, anchor: 'start', kind: 'root' } },
       'root-c5': { d: ['M70 600 L250 600 C290 600 300 640 340 650'], w: 'xl', label: { x: 18, y: 606, anchor: 'start', kind: 'root' } },
 
-      'loop-c1-c2': { d: ['M250 80 C315 95 315 175 250 190'], w: 'm', label: { x: 318, y: 140, anchor: 'start', kind: 'struct', text: 'C1–C2' } },
-      'loop-c2-c3': { d: ['M250 190 C315 205 315 285 250 300'], w: 'm', label: { x: 318, y: 250, anchor: 'start', kind: 'struct', text: 'C2–C3' } },
-      'loop-c3-c4': { d: ['M250 300 C315 315 315 395 250 410'], w: 'm', label: { x: 318, y: 360, anchor: 'start', kind: 'struct', text: 'C3–C4' } },
-      'loop-c4-c5': { d: ['M190 410 C215 470 215 560 240 600'], w: 's', dash: true, label: { x: 222, y: 500, anchor: 'start', kind: 'branch', text: 'C4 to C5' } },
+      'loop-c1-c2': { d: ['M250 80 C315 95 315 175 250 190'], w: 'm', label: { x: 283, y: 142, anchor: 'end', kind: 'struct', text: 'C1–C2' } },
+      'loop-c2-c3': { d: ['M250 190 C315 205 315 285 250 300'], w: 'm', label: { x: 283, y: 252, anchor: 'end', kind: 'struct', text: 'C2–C3' } },
+      'loop-c3-c4': { d: ['M250 300 C315 315 315 395 250 410'], w: 'm', label: { x: 283, y: 362, anchor: 'end', kind: 'struct', text: 'C3–C4' } },
+      'loop-c4-c5': { d: ['M238 410 C258 470 258 550 245 600'], w: 's', dash: true, label: { x: 266, y: 545, anchor: 'start', kind: 'branch', text: 'C4 to C5' } },
 
-      // superficial branches converge on Erb's point (620, 200) then fan out
+      // superficial branches converge on the nerve point (620, 200) then fan out
       'n-lesser-occipital': { d: ['M250 190 C380 190 520 180 612 192 C700 150 820 60 880 60'], w: 's', label: { x: 890, y: 66, anchor: 'start', kind: 'term' } },
       'n-great-auricular': { d: ['M298 228 C420 222 540 200 616 198 C720 175 840 130 880 130'], w: 's', label: { x: 890, y: 136, anchor: 'start', kind: 'term' } },
       'n-transverse-cervical': { d: ['M302 245 C420 240 540 210 618 205 C720 205 840 200 880 200'], w: 's', label: { x: 890, y: 206, anchor: 'start', kind: 'term' } },
@@ -224,11 +228,11 @@ export default {
       'n-ansa': { d: ['M500 730 L880 730', 'M560 730 C600 730 620 700 660 700', 'M560 730 C600 730 620 760 660 760'], w: 's',
         label: { x: 890, y: 736, anchor: 'start', kind: 'term', text: 'Ansa cervicalis' } },
       'n-prevertebral': { d: ['M180 80 L205 52', 'M180 190 L205 162', 'M180 300 L205 272', 'M180 410 L205 382'], w: 's',
-        label: { x: 212, y: 58, anchor: 'start', kind: 'branch', text: 'Prevertebral' } },
+        label: { x: 212, y: 50, anchor: 'start', kind: 'branch', text: 'Prevertebral' } },
       'n-levator-scalene': { d: ['M110 300 L135 330', 'M110 410 L135 440'], w: 's',
-        label: { x: 60, y: 466, anchor: 'start', kind: 'branch', text: 'Levator, scalenus medius' } },
+        label: { x: 18, y: 468, anchor: 'start', kind: 'branch', text: 'Levator scap.,\nscalenus med.' } },
       'n-to-scm-trapezius': { d: ['M292 390 C380 400 440 450 520 450 L600 450'], w: 's',
-        label: { x: 520, y: 436, anchor: 'start', kind: 'branch', text: 'To SCM, trapezius (join XI)' } },
+        label: { x: 520, y: 476, anchor: 'start', kind: 'branch', text: 'To SCM, trapezius (join XI)' } },
 
       // related nerves (greyed by the engine)
       'rel-hypoglossal': { d: ['M410 46 L470 46'], w: 's', label: { x: 480, y: 52, anchor: 'start', kind: 'branch', text: 'Hypoglossal (XII)' } },
@@ -239,7 +243,7 @@ export default {
       'rel-sympathetic': { d: ['M560 670 L760 670'], w: 's', label: { x: 770, y: 676, anchor: 'start', kind: 'branch', text: 'Sympathetic trunk' } },
     },
     notes: [
-      { x: 600, y: 256, text: 'Erb’s point', anchor: 'middle' },
+      { x: 562, y: 296, text: 'Nerve point', anchor: 'start' },
       { x: 1190, y: 846, text: 'Grey: related nerves, not part of the plexus', anchor: 'end' },
     ],
   },

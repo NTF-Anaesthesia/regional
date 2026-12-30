@@ -176,6 +176,7 @@ export default {
 
   diagram: {
     viewBox: [0, -60, 1220, 1040],
+    stretchY: 1.18,
     columns: [
       { x0: 0, x1: 330, label: 'Anterior rami', sub: 'From the foramina' },
       { x0: 330, x1: 700, label: 'Divisions', sub: 'On piriformis' },
